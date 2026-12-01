@@ -146,12 +146,22 @@
             android:padding="12dp"
             android:layout_marginBottom="20dp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Se enviará un código de verificación a tu correo electrónico para completar el registro."
+            android:textSize="13sp"
+            android:textColor="#1E40AF"
+            android:background="#DBEAFE"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp" />
+
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Registrarme"
-            android:backgroundTint="#10B981"
+            android:text="Enviar código"
+            android:backgroundTint="#2563EB"
             android:textColor="#FFFFFF"
             android:textStyle="bold" />
 

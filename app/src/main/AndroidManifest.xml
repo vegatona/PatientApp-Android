@@ -39,6 +39,9 @@
             android:name=".ScheduleAppointmentActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".VerifyCodeActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

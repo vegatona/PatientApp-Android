@@ -6,6 +6,8 @@ import com.example.patientapp.models.RegisterRequest
 import com.example.patientapp.models.SolicitarCitaRequest
 import com.example.patientapp.models.PerfilPacienteResponse
 import com.example.patientapp.models.ActualizarPerfilRequest
+import com.example.patientapp.models.EnviarCodigoRequest
+import com.example.patientapp.models.ValidarCodigoRequest
 import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -34,4 +36,10 @@ interface ApiService {
 
     @PUT("api/Pacientes/mi-perfil")
     suspend fun actualizarMiPerfil(@Body request: ActualizarPerfilRequest): Response<ResponseBody>
+
+    @POST("api/Verificacion/enviar-codigo")
+    suspend fun enviarCodigo(@Body request: EnviarCodigoRequest): Response<ResponseBody>
+
+    @POST("api/Verificacion/validar-codigo")
+    suspend fun validarCodigo(@Body request: ValidarCodigoRequest): Response<ResponseBody>
 }
