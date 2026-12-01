@@ -33,7 +33,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Agendar Cita"
+                android:text="Solicitar Cita"
                 android:textSize="17sp"
                 android:textStyle="bold"
                 android:textColor="#111111" />
@@ -58,210 +58,109 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Selector Mayor / Menor de edad -->
+            <!-- Aviso de asignación automática de médico -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ℹ️ La clínica asignará automáticamente al médico disponible para tu horario."
+                android:textSize="13sp"
+                android:textColor="#1E40AF"
+                android:background="#DBEAFE"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Fecha con Calendario -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="¿El paciente es menor de edad?"
-                android:textSize="15sp"
+                android:text="Fecha de la cita"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#111111"
-                android:layout_marginBottom="8dp" />
-
-            <RadioGroup
-                android:id="@+id/rgTipoPaciente"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
-
-                <RadioButton
-                    android:id="@+id/rbMayorEdad"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="No (Mayor de edad)"
-                    android:checked="true" />
-
-                <RadioButton
-                    android:id="@+id/rbMenorEdad"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Sí (Menor de edad)" />
-            </RadioGroup>
-
-            <!-- Datos del Paciente -->
-            <TextView
-                android:id="@+id/tvTituloPaciente"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Datos del Paciente"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="10dp" />
+                android:layout_marginBottom="6dp" />
 
             <EditText
-                android:id="@+id/etPacNombre"
+                android:id="@+id/etFechaCita"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="Nombre(s)"
-                android:inputType="textPersonName"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="10dp" />
-
-            <EditText
-                android:id="@+id/etPacApellidos"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Apellidos"
-                android:inputType="textPersonName"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="10dp" />
-
-            <EditText
-                android:id="@+id/etPacEdad"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Edad"
-                android:inputType="number"
-                android:maxLength="3"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="10dp" />
-
-            <!-- Contacto del paciente (se oculta si es menor de edad) -->
-            <EditText
-                android:id="@+id/etPacContacto"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Teléfono de contacto (10 dígitos)"
-                android:inputType="number"
-                android:maxLength="10"
+                android:hint="Toca para elegir fecha en el calendario"
+                android:focusable="false"
+                android:clickable="true"
+                android:drawableEnd="@android:drawable/ic_menu_my_calendar"
                 android:background="#FFFFFF"
                 android:padding="12dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Sección del Padre o Tutor (solo visible si es menor de edad) -->
-            <LinearLayout
-                android:id="@+id/llSeccionTutor"
-                android:layout_width="match_parent"
+            <!-- Hora con Reloj -->
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:text="Hora de la cita"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#111111"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etHoraCita"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Toca para elegir hora en el reloj"
+                android:focusable="false"
+                android:clickable="true"
+                android:drawableEnd="@android:drawable/ic_menu_recent_history"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Motivo de Consulta -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Motivo de consulta"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#111111"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etMotivoConsulta"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Ej. Dolor de muela, revisión general..."
+                android:inputType="textCapSentences"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Notas del Paciente -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Notas adicionales (opcional)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#111111"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etNotasPaciente"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:hint="Ej. Alergias, síntomas adicionales..."
+                android:inputType="textMultiLine|textCapSentences"
+                android:gravity="top|start"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:layout_marginBottom="20dp" />
+
+            <ProgressBar
+                android:id="@+id/pbSolicitarCita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
                 android:visibility="gone"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Datos del Padre o Tutor"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#2563EB"
-                    android:layout_marginBottom="10dp" />
-
-                <EditText
-                    android:id="@+id/etTutorNombre"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="Nombre(s) del tutor"
-                    android:inputType="textPersonName"
-                    android:background="#FFFFFF"
-                    android:padding="12dp"
-                    android:layout_marginBottom="10dp" />
-
-                <EditText
-                    android:id="@+id/etTutorApellidos"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="Apellidos del tutor"
-                    android:inputType="textPersonName"
-                    android:background="#FFFFFF"
-                    android:padding="12dp"
-                    android:layout_marginBottom="10dp" />
-
-                <EditText
-                    android:id="@+id/etTutorEdad"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="Edad del tutor"
-                    android:inputType="number"
-                    android:maxLength="3"
-                    android:background="#FFFFFF"
-                    android:padding="12dp"
-                    android:layout_marginBottom="10dp" />
-
-                <EditText
-                    android:id="@+id/etTutorContacto"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="Contacto del padre o tutor (10 dígitos)"
-                    android:inputType="number"
-                    android:maxLength="10"
-                    android:background="#FFFFFF"
-                    android:padding="12dp" />
-            </LinearLayout>
-
-            <!-- Selector de Especialidad -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Especialidad"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spEspecialidadCita"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="#FFFFFF"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Horarios Disponibles -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Horarios Disponibles"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="8dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1. Día"
-                android:textSize="13sp"
-                android:textColor="#6B7280"
-                android:layout_marginBottom="4dp" />
-
-            <Spinner
-                android:id="@+id/spDiaCita"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="#FFFFFF"
                 android:layout_marginBottom="12dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2. Hora disponible"
-                android:textSize="13sp"
-                android:textColor="#6B7280"
-                android:layout_marginBottom="4dp" />
-
-            <Spinner
-                android:id="@+id/spHoraCita"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="#FFFFFF"
-                android:layout_marginBottom="24dp" />
 
             <!-- Botón Confirmar -->
             <Button

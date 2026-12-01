@@ -6,11 +6,13 @@ import androidx.fragment.app.Fragment
 import com.example.patientapp.fragments.ExploreFragment
 import com.example.patientapp.fragments.MyAppointmentsFragment
 import com.example.patientapp.fragments.ProfileFragment
+import com.example.patientapp.services.SessionManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SessionManager.init(this)
         setContentView(R.layout.activity_home)
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)

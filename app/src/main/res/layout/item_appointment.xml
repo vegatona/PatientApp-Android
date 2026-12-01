@@ -14,12 +14,13 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- Estado y Folio -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="8dp">
+            android:layout_marginBottom="10dp">
 
             <TextView
                 android:id="@+id/tvAppStatus"
@@ -27,83 +28,60 @@
                 android:layout_height="wrap_content"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="3dp" />
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="1dp" />
 
             <TextView
                 android:id="@+id/tvAppFolio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="12sp"
-                android:textColor="#6B7280"
-                android:layout_marginStart="10dp" />
+                android:textStyle="bold"
+                android:textColor="#9CA3AF" />
         </LinearLayout>
 
+        <!-- Fecha y Hora -->
         <TextView
             android:id="@+id/tvAppDateTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             android:textColor="#111111" />
 
+        <!-- Clínica -->
         <TextView
             android:id="@+id/tvAppClinic"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="#374151"
+            android:textColor="#2563EB"
             android:layout_marginTop="4dp" />
 
+        <!-- Motivo de consulta -->
         <TextView
             android:id="@+id/tvAppSpecialty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="13sp"
-            android:textColor="#6B7280" />
+            android:textColor="#4B5563"
+            android:layout_marginTop="2dp" />
 
-        <!-- Motivo de cancelación (solo visible si fue cancelada) -->
+        <!-- Aviso de estado o motivo de cancelación -->
         <TextView
-            android:id="@+id/tvAppCancelReason"
+            android:id="@+id/tvAppStatusNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="12sp"
-            android:textColor="#DC2626"
-            android:textStyle="italic"
-            android:layout_marginTop="6dp"
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
             android:visibility="gone" />
-
-        <!-- Botones de acción (solo visibles en Próximas) -->
-        <LinearLayout
-            android:id="@+id/llAppActions"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp">
-
-            <Button
-                android:id="@+id/btnAppReschedule"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="40dp"
-                android:text="Reprogramar"
-                android:textSize="13sp"
-                android:backgroundTint="#EFF6FF"
-                android:textColor="#2563EB"
-                android:layout_marginEnd="6dp" />
-
-            <Button
-                android:id="@+id/btnAppCancel"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="40dp"
-                android:text="Cancelar"
-                android:textSize="13sp"
-                android:backgroundTint="#FEE2E2"
-                android:textColor="#DC2626"
-                android:layout_marginStart="6dp" />
-        </LinearLayout>
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

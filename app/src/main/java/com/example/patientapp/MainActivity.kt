@@ -11,6 +11,7 @@ import com.example.patientapp.models.LoginRequest
 import com.example.patientapp.services.RetrofitClient
 import kotlinx.coroutines.launch
 import com.example.patientapp.services.SessionManager
+import org.json.JSONObject
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +43,18 @@ class MainActivity : AppCompatActivity() {
                 try {
                     val response = RetrofitClient.api.login(LoginRequest(correo, password))
                     if (response.isSuccessful) {
-                        SessionManager.saveSession(this@MainActivity, correo)
+                        val rawBody = response.body()?.string() ?: ""
+                        val token = try {
+                            val json = JSONObject(rawBody)
+                            json.optString("token")
+                                .ifBlank { json.optString("accessToken") }
+                                .ifBlank { json.optString("jwt") }
+                        } catch (e: Exception) {
+                            // Por si la API devuelve el token como texto plano entre comillas
+                            rawBody.replace("\"", "").trim()
+                        }
+
+                        SessionManager.saveSession(this@MainActivity, correo, token)
                         Toast.makeText(this@MainActivity, "¡Inicio de sesión exitoso!", Toast.LENGTH_SHORT).show()
                         startActivity(Intent(this@MainActivity, HomeActivity::class.java))
                         finish()

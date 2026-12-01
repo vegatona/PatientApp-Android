@@ -4,18 +4,13 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.patientapp.R
 import com.example.patientapp.models.Appointment
 
 class AppointmentsAdapter(
-    private var citas: List<Appointment>,
-    private var esHistorial: Boolean,
-    private val onReprogramar: (Appointment) -> Unit,
-    private val onCancelar: (Appointment) -> Unit
+    private var citas: List<Appointment>
 ) : RecyclerView.Adapter<AppointmentsAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -24,10 +19,7 @@ class AppointmentsAdapter(
         val tvDateTime: TextView = view.findViewById(R.id.tvAppDateTime)
         val tvClinic: TextView = view.findViewById(R.id.tvAppClinic)
         val tvSpecialty: TextView = view.findViewById(R.id.tvAppSpecialty)
-        val tvCancelReason: TextView = view.findViewById(R.id.tvAppCancelReason)
-        val llActions: LinearLayout = view.findViewById(R.id.llAppActions)
-        val btnReschedule: Button = view.findViewById(R.id.btnAppReschedule)
-        val btnCancel: Button = view.findViewById(R.id.btnAppCancel)
+        val tvStatusNote: TextView = view.findViewById(R.id.tvAppStatusNote)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -41,40 +33,46 @@ class AppointmentsAdapter(
         holder.tvFolio.text = cita.folio
         holder.tvDateTime.text = "${cita.date} • ${cita.time}"
         holder.tvClinic.text = cita.clinicName
-        holder.tvSpecialty.text = cita.specialty
+        holder.tvSpecialty.text = "Motivo: ${cita.specialty}"
 
-        when (cita.status) {
-            "CANCELADA" -> {
-                holder.tvStatus.setBackgroundColor(Color.parseColor("#FEE2E2"))
-                holder.tvStatus.setTextColor(Color.parseColor("#DC2626"))
-            }
-            "FINALIZADA" -> {
+        when (cita.status.uppercase()) {
+            "ACEPTADA", "CONFIRMADA" -> {
                 holder.tvStatus.setBackgroundColor(Color.parseColor("#D1FAE5"))
                 holder.tvStatus.setTextColor(Color.parseColor("#059669"))
+                holder.tvStatusNote.text = "✓ Cita confirmada por el doctor."
+                holder.tvStatusNote.setBackgroundColor(Color.parseColor("#ECFDF5"))
+                holder.tvStatusNote.setTextColor(Color.parseColor("#065F46"))
+                holder.tvStatusNote.visibility = View.VISIBLE
             }
-            else -> {
+            "CANCELADA", "RECHAZADA" -> {
+                holder.tvStatus.setBackgroundColor(Color.parseColor("#FEE2E2"))
+                holder.tvStatus.setTextColor(Color.parseColor("#DC2626"))
+                val motivo = if (cita.cancelReason.isNotBlank()) "Motivo: ${cita.cancelReason}" else "Cancelada por la clínica."
+                holder.tvStatusNote.text = motivo
+                holder.tvStatusNote.setBackgroundColor(Color.parseColor("#FEF2F2"))
+                holder.tvStatusNote.setTextColor(Color.parseColor("#991B1B"))
+                holder.tvStatusNote.visibility = View.VISIBLE
+            }
+            "FINALIZADA", "COMPLETADA" -> {
+                holder.tvStatus.setBackgroundColor(Color.parseColor("#E5E7EB"))
+                holder.tvStatus.setTextColor(Color.parseColor("#374151"))
+                holder.tvStatusNote.visibility = View.GONE
+            }
+            else -> { // PENDIENTE / SOLICITADA
                 holder.tvStatus.setBackgroundColor(Color.parseColor("#FEF3C7"))
                 holder.tvStatus.setTextColor(Color.parseColor("#D97706"))
+                holder.tvStatusNote.text = "⏳ En espera de confirmación del doctor."
+                holder.tvStatusNote.setBackgroundColor(Color.parseColor("#FFFBEB"))
+                holder.tvStatusNote.setTextColor(Color.parseColor("#92400E"))
+                holder.tvStatusNote.visibility = View.VISIBLE
             }
         }
-
-        if (cita.cancelReason.isNotBlank()) {
-            holder.tvCancelReason.text = "Motivo: ${cita.cancelReason}"
-            holder.tvCancelReason.visibility = View.VISIBLE
-        } else {
-            holder.tvCancelReason.visibility = View.GONE
-        }
-
-        holder.llActions.visibility = if (esHistorial) View.GONE else View.VISIBLE
-        holder.btnReschedule.setOnClickListener { onReprogramar(cita) }
-        holder.btnCancel.setOnClickListener { onCancelar(cita) }
     }
 
     override fun getItemCount() = citas.size
 
-    fun updateData(nuevasCitas: List<Appointment>, historial: Boolean) {
+    fun updateData(nuevasCitas: List<Appointment>) {
         citas = nuevasCitas
-        esHistorial = historial
         notifyDataSetChanged()
     }
 }
