@@ -51,6 +51,9 @@ class ProfileFragment : Fragment() {
     private var origAntPatologicos = "Negados"
     private var origAntNoPatologicos = "Negados"
 
+    private lateinit var layoutLoading: View
+    private lateinit var svContent: View
+
     private lateinit var ivAvatar: ImageView
     private lateinit var tvCambiarFoto: TextView
     private lateinit var tvNombreCompleto: TextView
@@ -91,6 +94,9 @@ class ProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        layoutLoading = view.findViewById(R.id.layoutLoadingProfile)
+        svContent = view.findViewById(R.id.svProfileContent)
 
         btnEdit = view.findViewById(R.id.btnEditProfile)
         btnCancelEdit = view.findViewById(R.id.btnCancelEdit)
@@ -207,6 +213,10 @@ class ProfileFragment : Fragment() {
     }
 
     private fun cargarPerfilDesdeApi() {
+        layoutLoading.visibility = View.VISIBLE
+        svContent.visibility = View.GONE
+        btnEdit.isEnabled = false
+
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response = RetrofitClient.api.getMiPerfil()
@@ -236,6 +246,10 @@ class ProfileFragment : Fragment() {
                 }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error de conexión: ${e.message}", Toast.LENGTH_LONG).show()
+            } finally {
+                layoutLoading.visibility = View.GONE
+                svContent.visibility = View.VISIBLE
+                btnEdit.isEnabled = true
             }
         }
     }

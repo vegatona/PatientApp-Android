@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.patientapp.ClinicDetailsActivity
 import com.example.patientapp.R
+import com.example.patientapp.ScheduleAppointmentActivity
 import com.example.patientapp.adapters.ClinicsAdapter
 import com.example.patientapp.models.ClinicaPublica
 import com.example.patientapp.services.RetrofitClient
@@ -46,11 +47,19 @@ class ExploreFragment : Fragment() {
         val tvEmpty = view.findViewById<TextView>(R.id.tvEmptyClinics)
         val rvClinics = view.findViewById<RecyclerView>(R.id.rvClinics)
 
-        adapter = ClinicsAdapter(emptyList()) { clinicaSeleccionada ->
-            val intent = Intent(requireContext(), ClinicDetailsActivity::class.java)
-            intent.putExtra("CLINICA", clinicaSeleccionada)
-            startActivity(intent)
-        }
+        adapter = ClinicsAdapter(
+            clinicas = emptyList(),
+            onVerDetallesClick = { clinicaSeleccionada ->
+                val intent = Intent(requireContext(), ClinicDetailsActivity::class.java)
+                intent.putExtra("CLINICA", clinicaSeleccionada)
+                startActivity(intent)
+            },
+            onAgendarCitaClick = { clinicaSeleccionada ->
+                val intent = Intent(requireContext(), ScheduleAppointmentActivity::class.java)
+                intent.putExtra("CLINICA", clinicaSeleccionada)
+                startActivity(intent)
+            }
+        )
 
         rvClinics.layoutManager = LinearLayoutManager(requireContext())
         rvClinics.adapter = adapter

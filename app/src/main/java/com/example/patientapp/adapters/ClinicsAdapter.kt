@@ -14,7 +14,8 @@ import com.example.patientapp.models.ClinicaPublica
 
 class ClinicsAdapter(
     private var clinicas: List<ClinicaPublica>,
-    private val onVerDetallesClick: (ClinicaPublica) -> Unit
+    private val onVerDetallesClick: (ClinicaPublica) -> Unit,
+    private val onAgendarCitaClick: (ClinicaPublica) -> Unit
 ) : RecyclerView.Adapter<ClinicsAdapter.ClinicViewHolder>() {
 
     class ClinicViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -22,6 +23,9 @@ class ClinicsAdapter(
         val tvName: TextView = view.findViewById(R.id.tvClinicName)
         val tvDesc: TextView = view.findViewById(R.id.tvClinicDesc)
         val btnDetalles: Button = view.findViewById(R.id.btnVerDetalles)
+        val btnAgendar: Button = view.findViewById(R.id.btnAgendarCitaItem)
+
+        val tvSpecialties: TextView = view.findViewById(R.id.tvClinicSpecialties)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ClinicViewHolder {
@@ -46,6 +50,21 @@ class ClinicsAdapter(
 
         holder.btnDetalles.setOnClickListener {
             onVerDetallesClick(clinica)
+        }
+
+        holder.btnAgendar.setOnClickListener {
+            onAgendarCitaClick(clinica)
+        }
+
+        val activas = clinica.especialidades
+            .filter { it.estado.equals("Activa", ignoreCase = true) }
+            .map { it.nombre }
+
+        if (activas.isNotEmpty()) {
+            holder.tvSpecialties.text = activas.joinToString(" • ")
+            holder.tvSpecialties.visibility = View.VISIBLE
+        } else {
+            holder.tvSpecialties.visibility = View.GONE
         }
     }
 
