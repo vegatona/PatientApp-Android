@@ -53,14 +53,17 @@ Aplicación móvil nativa para Android del ecosistema **Medical Staff**, diseña
 ## Instalación y Ejecución
 
 1. Clonar el repositorio:
-   ```bash
-   git clone [https://github.com/vegatona/PatientApp-Android.git](https://github.com/vegatona/PatientApp-Android.git)
-   cd PatientApp-Android
-   ```
+
+```bash
+git clone [https://github.com/vegatona/PatientApp-Android.git](https://github.com/vegatona/PatientApp-Android.git)
+cd PatientApp-Android
+```
+
 2. Ubicarse en la rama estable:
-   ```bash
-   git checkout main
-   ```
+
+```bash
+git checkout main
+```
 3. Abrir el proyecto en Android Studio:
    - Seleccionar **File > Open** y elegir la carpeta raíz del proyecto clonado.
    - Esperar a que finalice automáticamente **Gradle Sync** para descargar todas las dependencias.
