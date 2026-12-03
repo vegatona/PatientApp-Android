@@ -55,7 +55,7 @@ Aplicación móvil nativa para Android del ecosistema **Medical Staff**, diseña
 1. Clonar el repositorio:
 
 ```bash
-git clone [https://github.com/vegatona/PatientApp-Android.git](https://github.com/vegatona/PatientApp-Android.git)
+git clone https://github.com/vegatona/PatientApp-Android.git
 cd PatientApp-Android
 ```
 
