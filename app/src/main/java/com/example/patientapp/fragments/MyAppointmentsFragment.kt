@@ -1,5 +1,6 @@
 package com.example.patientapp.fragments
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.patientapp.R
 import com.example.patientapp.adapters.AppointmentsAdapter
 import com.example.patientapp.models.Appointment
+import com.example.patientapp.services.NotificationHelper
 import com.example.patientapp.services.RetrofitClient
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -157,6 +159,9 @@ class MyAppointmentsFragment : Fragment() {
                         }
                     }
 
+                    // Detectar cambios de estado y disparar notificaciones
+                    verificarCambiosDeEstado(proximas + historial)
+
                     actualizarContadores()
                     refrescarLista()
                 } else if (response.code() == 401) {
@@ -202,5 +207,47 @@ class MyAppointmentsFragment : Fragment() {
         }
         tvEmpty.visibility = if (estaVacia) View.VISIBLE else View.GONE
         rvAppointments.visibility = if (estaVacia) View.GONE else View.VISIBLE
+    }
+
+    private fun verificarCambiosDeEstado(citas: List<Appointment>) {
+        val prefs = requireContext().getSharedPreferences("estados_citas_prefs", Context.MODE_PRIVATE)
+        val editor = prefs.edit()
+
+        for (cita in citas) {
+            val key = "cita_${cita.folio}"
+            val estadoAnterior = prefs.getString(key, null)
+            val estadoActual = cita.status.trim()
+
+            // Si ya existía un estado guardado y cambió:
+            if (estadoAnterior != null && !estadoAnterior.equals(estadoActual, ignoreCase = true)) {
+                when {
+                    estadoActual.equals("AGENDADA", ignoreCase = true) ||
+                            estadoActual.equals("APROBADA", ignoreCase = true) ||
+                            estadoActual.equals("CONFIRMADA", ignoreCase = true) -> {
+                        NotificationHelper.mostrarNotificacionCita(
+                            context = requireContext(),
+                            citaId = cita.folio.hashCode(),
+                            titulo = "Cita ${estadoActual.lowercase().replaceFirstChar { it.uppercase() }}",
+                            mensaje = "Tu cita en ${cita.clinicName} (${cita.date} ${cita.time}) ha sido ${estadoActual.lowercase()}."
+                        )
+                    }
+
+                    estadoActual.equals("CANCELADA", ignoreCase = true) -> {
+                        val motivoExtra = if (cita.cancelReason.isNotBlank()) " Motivo: ${cita.cancelReason}" else ""
+                        NotificationHelper.mostrarNotificacionCita(
+                            context = requireContext(),
+                            citaId = cita.folio.hashCode(),
+                            titulo = "Cita Cancelada",
+                            mensaje = "Tu cita en ${cita.clinicName} fue cancelada.$motivoExtra"
+                        )
+                    }
+                }
+            }
+
+            // Guardar el estado actual para la próxima comparación
+            editor.putString(key, estadoActual)
+        }
+
+        editor.apply()
     }
 }
