@@ -20,16 +20,35 @@ import com.example.patientapp.adapters.AppointmentsAdapter
 import com.example.patientapp.models.Appointment
 import com.example.patientapp.services.NotificationHelper
 import com.example.patientapp.services.RetrofitClient
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 
 class MyAppointmentsFragment : Fragment() {
+
+    companion object {
+        fun newInstance(abrirHistorial: Boolean = false): MyAppointmentsFragment {
+            return MyAppointmentsFragment().apply {
+                arguments = Bundle().apply {
+                    putBoolean("ABRIR_HISTORIAL", abrirHistorial)
+                }
+            }
+        }
+    }
 
     private val proximas = mutableListOf<Appointment>()
     private val historial = mutableListOf<Appointment>()
 
     private var viendoHistorial = false
+    private var pollingJob: Job? = null
+    private var estaCargando = false
+
     private lateinit var adapter: AppointmentsAdapter
     private lateinit var btnProximas: Button
     private lateinit var btnHistorial: Button
@@ -53,13 +72,17 @@ class MyAppointmentsFragment : Fragment() {
         tvEmpty = view.findViewById(R.id.tvEmptyAppointments)
         rvAppointments = view.findViewById(R.id.rvAppointments)
 
-        adapter = AppointmentsAdapter(proximas)
+        // Si viene desde una notificación de cita cancelada, abre directo en Historial
+        viendoHistorial = arguments?.getBoolean("ABRIR_HISTORIAL", false) ?: false
+        actualizarEstiloPestanas()
+
+        adapter = AppointmentsAdapter(if (viendoHistorial) historial else proximas)
         rvAppointments.layoutManager = LinearLayoutManager(requireContext())
         rvAppointments.adapter = adapter
 
         // Botón de actualizar manual
         btnRefresh.setOnClickListener {
-            cargarCitasDesdeApi()
+            cargarCitasDesdeApi(mostrarCarga = true)
         }
 
         // Pestañas Próximas / Historial
@@ -78,7 +101,24 @@ class MyAppointmentsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        cargarCitasDesdeApi()
+        cargarCitasDesdeApi(mostrarCarga = true)
+        iniciarActualizacionAutomatica()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        pollingJob?.cancel()
+    }
+
+    // Consulta la API cada 4 segundos en silencio para detectar cambios rápido
+    private fun iniciarActualizacionAutomatica() {
+        pollingJob?.cancel()
+        pollingJob = viewLifecycleOwner.lifecycleScope.launch {
+            while (isActive) {
+                delay(4_000L)
+                cargarCitasDesdeApi(mostrarCarga = false)
+            }
+        }
     }
 
     private fun actualizarEstiloPestanas() {
@@ -100,9 +140,14 @@ class MyAppointmentsFragment : Fragment() {
         btnHistorial.text = "Historial (${historial.size})"
     }
 
-    private fun cargarCitasDesdeApi() {
-        pbLoading.visibility = View.VISIBLE
-        tvEmpty.visibility = View.GONE
+    private fun cargarCitasDesdeApi(mostrarCarga: Boolean = true) {
+        if (estaCargando) return
+        estaCargando = true
+
+        if (mostrarCarga) {
+            pbLoading.visibility = View.VISIBLE
+            tvEmpty.visibility = View.GONE
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             try {
@@ -164,36 +209,50 @@ class MyAppointmentsFragment : Fragment() {
 
                     actualizarContadores()
                     refrescarLista()
-                } else if (response.code() == 401) {
-                    tvEmpty.text = "Sesión expirada. Cierra sesión y vuelve a entrar."
-                    tvEmpty.visibility = View.VISIBLE
-                    rvAppointments.visibility = View.GONE
-                } else {
-                    tvEmpty.text = "Error al cargar citas (${response.code()})"
+                } else if (mostrarCarga) {
+                    if (response.code() == 401) {
+                        tvEmpty.text = "Sesión expirada. Cierra sesión y vuelve a entrar."
+                    } else {
+                        tvEmpty.text = "Error al cargar citas (${response.code()})"
+                    }
                     tvEmpty.visibility = View.VISIBLE
                     rvAppointments.visibility = View.GONE
                 }
             } catch (e: Exception) {
-                tvEmpty.text = "Error de conexión: ${e.message}"
-                tvEmpty.visibility = View.VISIBLE
-                rvAppointments.visibility = View.GONE
+                if (mostrarCarga) {
+                    tvEmpty.text = "Error de conexión: ${e.message}"
+                    tvEmpty.visibility = View.VISIBLE
+                    rvAppointments.visibility = View.GONE
+                }
             } finally {
-                pbLoading.visibility = View.GONE
+                estaCargando = false
+                if (mostrarCarga) {
+                    pbLoading.visibility = View.GONE
+                }
             }
         }
     }
 
     private fun formatearFechaHora(iso: String): Pair<String, String> {
         if (!iso.contains("T")) return Pair(iso.ifBlank { "Sin fecha" }, "")
-        val partes = iso.split("T")
-        val fechaPartes = partes[0].split("-")
-        val fecha = if (fechaPartes.size == 3) {
-            "${fechaPartes[2]}/${fechaPartes[1]}/${fechaPartes[0]}"
-        } else {
-            partes[0]
+        return try {
+            val limpio = iso.substringBefore(".").removeSuffix("Z")
+            val sdfUtc = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+            }
+            val date = sdfUtc.parse(limpio) ?: return Pair(iso, "")
+
+            val sdfFecha = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
+                timeZone = TimeZone.getDefault()
+            }
+            val sdfHora = SimpleDateFormat("HH:mm", Locale.getDefault()).apply {
+                timeZone = TimeZone.getDefault()
+            }
+            Pair(sdfFecha.format(date), sdfHora.format(date))
+        } catch (e: Exception) {
+            val partes = iso.split("T")
+            Pair(partes[0], partes.getOrElse(1) { "" }.take(5))
         }
-        val hora = partes[1].take(5)
-        return Pair(fecha, hora)
     }
 
     private fun refrescarLista() {
@@ -227,18 +286,20 @@ class MyAppointmentsFragment : Fragment() {
                         NotificationHelper.mostrarNotificacionCita(
                             context = requireContext(),
                             citaId = cita.folio.hashCode(),
-                            titulo = "Cita ${estadoActual.lowercase().replaceFirstChar { it.uppercase() }}",
-                            mensaje = "Tu cita en ${cita.clinicName} (${cita.date} ${cita.time}) ha sido ${estadoActual.lowercase()}."
+                            titulo = "¡Cita Confirmada!",
+                            mensaje = "Hola ${cita.patientName}, confirmamos que tu cita en ${cita.clinicName} quedó agendada para el ${cita.date} a las ${cita.time}.",
+                            abrirHistorial = false
                         )
                     }
 
                     estadoActual.equals("CANCELADA", ignoreCase = true) -> {
-                        val motivoExtra = if (cita.cancelReason.isNotBlank()) " Motivo: ${cita.cancelReason}" else ""
+                        val motivoExtra = if (cita.cancelReason.isNotBlank()) " Motivo: ${cita.cancelReason}." else ""
                         NotificationHelper.mostrarNotificacionCita(
                             context = requireContext(),
                             citaId = cita.folio.hashCode(),
                             titulo = "Cita Cancelada",
-                            mensaje = "Tu cita en ${cita.clinicName} fue cancelada.$motivoExtra"
+                            mensaje = "Hola ${cita.patientName}, lamentamos los inconvenientes. Tu cita en ${cita.clinicName} del ${cita.date} a las ${cita.time} fue cancelada.$motivoExtra Te invitamos a reagendar cuando gustes.",
+                            abrirHistorial = true
                         )
                     }
                 }

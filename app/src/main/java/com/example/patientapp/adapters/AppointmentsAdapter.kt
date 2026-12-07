@@ -35,11 +35,11 @@ class AppointmentsAdapter(
         holder.tvClinic.text = cita.clinicName
         holder.tvSpecialty.text = "Motivo: ${cita.specialty}"
 
-        when (cita.status.uppercase()) {
-            "ACEPTADA", "CONFIRMADA" -> {
+        when (cita.status.uppercase().trim()) {
+            "AGENDADA", "ACEPTADA", "APROBADA", "CONFIRMADA" -> {
                 holder.tvStatus.setBackgroundColor(Color.parseColor("#D1FAE5"))
                 holder.tvStatus.setTextColor(Color.parseColor("#059669"))
-                holder.tvStatusNote.text = "✓ Cita confirmada por el doctor."
+                holder.tvStatusNote.text = "✓ Cita agendada y a la espera de su cita en la clinica."
                 holder.tvStatusNote.setBackgroundColor(Color.parseColor("#ECFDF5"))
                 holder.tvStatusNote.setTextColor(Color.parseColor("#065F46"))
                 holder.tvStatusNote.visibility = View.VISIBLE

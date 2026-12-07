@@ -62,7 +62,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ℹ️ La clínica asignará automáticamente al médico disponible para tu horario."
+                android:text="ℹ️ La clínica asignará automáticamente al médico disponible para tu horario. Las citas se agendan con al menos 2 semanas de anticipación."
                 android:textSize="13sp"
                 android:textColor="#1E40AF"
                 android:background="#DBEAFE"
@@ -91,7 +91,7 @@
                 android:padding="12dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Hora con Reloj -->
+            <!-- Hora con AM / PM y horarios específicos -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -101,16 +101,37 @@
                 android:textColor="#111111"
                 android:layout_marginBottom="6dp" />
 
-            <EditText
-                android:id="@+id/etHoraCita"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnAm"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="AM"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnPm"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="PM"
+                    android:textStyle="bold"
+                    android:layout_marginStart="6dp" />
+            </LinearLayout>
+
+            <Spinner
+                android:id="@+id/spHorarios"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="Toca para elegir hora en el reloj"
-                android:focusable="false"
-                android:clickable="true"
-                android:drawableEnd="@android:drawable/ic_menu_recent_history"
                 android:background="#FFFFFF"
-                android:padding="12dp"
+                android:paddingHorizontal="8dp"
                 android:layout_marginBottom="16dp" />
 
             <!-- Motivo de Consulta -->

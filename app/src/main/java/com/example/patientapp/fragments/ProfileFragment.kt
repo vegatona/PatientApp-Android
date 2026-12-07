@@ -30,6 +30,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.net.URL
+import android.content.Context
+import androidx.work.WorkManager
 
 class ProfileFragment : Fragment() {
 
@@ -201,6 +203,13 @@ class ProfileFragment : Fragment() {
                 .setTitle("Cerrar Sesión")
                 .setMessage("¿Estás seguro de que deseas cerrar sesión?")
                 .setPositiveButton("Sí, salir") { _, _ ->
+                    // Cancelar WorkManager y limpiar estados de citas del usuario anterior
+                    WorkManager.getInstance(requireContext()).cancelUniqueWork("check_appointments_work")
+                    requireContext().getSharedPreferences("estados_citas_prefs", Context.MODE_PRIVATE)
+                        .edit()
+                        .clear()
+                        .apply()
+
                     SessionManager.clearSession(requireContext())
                     val intent = Intent(requireContext(), MainActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

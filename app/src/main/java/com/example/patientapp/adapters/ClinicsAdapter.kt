@@ -1,6 +1,8 @@
 package com.example.patientapp.adapters
 
+import android.content.res.ColorStateList
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.util.Base64
 import android.view.LayoutInflater
 import android.view.View
@@ -24,7 +26,6 @@ class ClinicsAdapter(
         val tvDesc: TextView = view.findViewById(R.id.tvClinicDesc)
         val btnDetalles: Button = view.findViewById(R.id.btnVerDetalles)
         val btnAgendar: Button = view.findViewById(R.id.btnAgendarCitaItem)
-
         val tvSpecialties: TextView = view.findViewById(R.id.tvClinicSpecialties)
     }
 
@@ -52,19 +53,36 @@ class ClinicsAdapter(
             onVerDetallesClick(clinica)
         }
 
-        holder.btnAgendar.setOnClickListener {
-            onAgendarCitaClick(clinica)
-        }
-
         val activas = clinica.especialidades
             .filter { it.estado.equals("Activa", ignoreCase = true) }
             .map { it.nombre }
 
-        if (activas.isNotEmpty()) {
-            holder.tvSpecialties.text = activas.joinToString(" • ")
+        val tieneEspecialistas = clinica.totalEspecialistas > 0
+
+        if (!tieneEspecialistas) {
+            holder.btnAgendar.isEnabled = false
+            holder.btnAgendar.text = "Sin especialistas activos"
+            holder.btnAgendar.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#9CA3AF"))
+            holder.btnAgendar.setOnClickListener(null)
+
+            holder.tvSpecialties.text = "No hay especialistas activos todavía asignados"
+            holder.tvSpecialties.setTextColor(Color.parseColor("#B91C1C"))
             holder.tvSpecialties.visibility = View.VISIBLE
         } else {
-            holder.tvSpecialties.visibility = View.GONE
+            holder.btnAgendar.isEnabled = true
+            holder.btnAgendar.text = "Agendar Cita"
+            holder.btnAgendar.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#10B981"))
+            holder.btnAgendar.setOnClickListener {
+                onAgendarCitaClick(clinica)
+            }
+
+            if (activas.isNotEmpty()) {
+                holder.tvSpecialties.text = activas.joinToString(" • ")
+                holder.tvSpecialties.setTextColor(Color.parseColor("#2563EB"))
+                holder.tvSpecialties.visibility = View.VISIBLE
+            } else {
+                holder.tvSpecialties.visibility = View.GONE
+            }
         }
     }
 
