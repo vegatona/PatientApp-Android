@@ -82,11 +82,35 @@ git checkout main
 
 ---
 
+## Pruebas Unitarias
+
+El proyecto incluye una suite de **9 pruebas unitarias** con **JUnit 4** (`app/src/test/java/com/example/patientapp/AppointmentRulesTest.kt`) que validan la lógica de negocio sin depender de red ni de un dispositivo físico:
+
+- Bloqueo de días cerrados (miércoles y domingos).
+- Restricción de agendamiento en clínicas sin especialistas activos (`totalEspecialistas == 0`).
+- Validación de teléfonos de contacto a 10 dígitos numéricos.
+- Clasificación de citas entre *Próximas* e *Historial*.
+- Conversión de horarios AM/PM a formato 24 horas y rangos de atención por día.
+- Detección de cambios de estado para el disparo de notificaciones locales.
+- Filtrado de especialidades activas (`ClinicaPublica`).
+- Conversión de fechas ISO UTC a hora local y manejo de valores vacíos.
+
+**Cómo ejecutarlas:**
+- En Android Studio: clic derecho sobre `AppointmentRulesTest.kt` > **Run 'AppointmentRulesTest'**.
+- Desde terminal:
+```bash
+./gradlew test
+```
+
+---
+
 ## Estructura del Proyecto
 
 ```text
 PatientApp-Android/
 ├── app/
+│   ├── src/test/java/com/example/patientapp/
+│   │   └── AppointmentRulesTest.kt             # Pruebas unitarias con JUnit 4
 │   ├── src/main/
 │   │   ├── java/com/example/patientapp/
 │   │   │   ├── adapters/                       # Adaptadores de RecyclerView (ClinicsAdapter, AppointmentsAdapter)
