@@ -4,91 +4,174 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F8F9FA">
+    android:background="#F8FAFC">
 
-    <!-- Cabecera con título y botón de actualizar -->
+    <!-- Cabecera fija con título, botón de actualizar y pestañas -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="14dp">
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="16dp">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_weight="1"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Mis Citas"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#111111" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
 
-        <ImageButton
-            android:id="@+id/btnRefreshAppointments"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:src="@android:drawable/ic_popup_sync"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Actualizar citas"
-            app:tint="#2563EB" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AGENDA MÉDICA"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.14"
+                    android:textColor="#2563EB"
+                    android:background="#EFF6FF"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mis Citas"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#0F172A" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Consulta el estado de tus próximas consultas"
+                    android:textSize="13sp"
+                    android:textColor="#64748B"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                app:cardBackgroundColor="#EFF6FF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFDBFE"
+                app:strokeWidth="1dp">
+
+                <ImageButton
+                    android:id="@+id/btnRefreshAppointments"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@android:drawable/ic_popup_sync"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Actualizar citas"
+                    app:tint="#2563EB" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Pestañas Próximas / Historial estilo selector segmentado -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#F1F5F9"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTabProximas"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="42dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Próximas (0)"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginEnd="4dp"
+                    app:backgroundTint="#2563EB"
+                    app:cornerRadius="10dp"
+                    app:elevation="0dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTabHistorial"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="42dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Historial (0)"
+                    android:textAllCaps="false"
+                    android:textColor="#64748B"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginStart="4dp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="10dp"
+                    app:elevation="0dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-    <!-- Pestañas Próximas / Historial con contadores -->
-    <LinearLayout
+    <!-- Línea divisoria sutil -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="14dp">
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
 
-        <Button
-            android:id="@+id/btnTabProximas"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="44dp"
-            android:text="Próximas (0)"
-            android:backgroundTint="#2563EB"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="13sp"
-            android:layout_marginEnd="6dp" />
-
-        <Button
-            android:id="@+id/btnTabHistorial"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="44dp"
-            android:text="Historial (0)"
-            android:backgroundTint="#FFFFFF"
-            android:textColor="#6B7280"
-            android:textStyle="bold"
-            android:textSize="13sp"
-            android:layout_marginStart="6dp" />
-    </LinearLayout>
-
-    <ProgressBar
-        android:id="@+id/pbLoadingAppointments"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginVertical="16dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/tvEmptyAppointments"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="No tienes citas en esta sección."
-        android:gravity="center"
-        android:textColor="#6B7280"
-        android:textSize="15sp"
-        android:padding="32dp"
-        android:visibility="gone" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvAppointments"
+    <!-- Contenido (Lista / Cargando / Vacío) -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAppointments"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="18dp"
+            android:clipToPadding="false" />
+
+        <ProgressBar
+            android:id="@+id/pbLoadingAppointments"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="#2563EB"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvEmptyAppointments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="No tienes citas en esta sección."
+            android:gravity="center"
+            android:textColor="#64748B"
+            android:textSize="15sp"
+            android:padding="32dp"
+            android:visibility="gone" />
+    </FrameLayout>
 
 </LinearLayout>

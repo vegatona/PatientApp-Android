@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="14dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp"
-    app:cardBackgroundColor="#FFFFFF">
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="1dp"
+    app:strokeColor="#E2E8F0"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,16 +21,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
+            android:gravity="center_vertical">
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="68dp"
                 android:layout_height="68dp"
                 android:layout_marginEnd="14dp"
-                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="#F1F5F9"
+                app:cardCornerRadius="14dp"
                 app:cardElevation="0dp"
-                app:cardBackgroundColor="#F3F4F6">
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
                 <ImageView
                     android:id="@+id/ivClinicLogo"
@@ -37,7 +40,7 @@
                     android:src="@android:drawable/ic_menu_gallery"
                     android:scaleType="centerCrop"
                     android:contentDescription="Logo de la clínica" />
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -51,7 +54,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#111111"
+                    android:textColor="#0F172A"
                     android:maxLines="1"
                     android:ellipsize="end" />
 
@@ -60,7 +63,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="13sp"
-                    android:textColor="#6B7280"
+                    android:textColor="#64748B"
                     android:maxLines="2"
                     android:ellipsize="end"
                     android:layout_marginTop="3dp" />
@@ -73,7 +76,7 @@
                     android:textStyle="bold"
                     android:textColor="#2563EB"
                     android:background="#EFF6FF"
-                    android:paddingHorizontal="8dp"
+                    android:paddingHorizontal="10dp"
                     android:paddingVertical="3dp"
                     android:maxLines="1"
                     android:ellipsize="end"
@@ -82,26 +85,50 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Botón secundario: Ver Detalles -->
-        <Button
-            android:id="@+id/btnVerDetalles"
+        <!-- Divisor sutil -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:text="Ver Detalles"
-            android:backgroundTint="#EFF6FF"
-            android:textColor="#2563EB"
-            android:textStyle="bold" />
+            android:layout_height="1dp"
+            android:background="#F1F5F9"
+            android:layout_marginVertical="12dp" />
 
-        <!-- Botón principal: Agendar Cita -->
-        <Button
-            android:id="@+id/btnAgendarCitaItem"
+        <!-- Botones de acción lado a lado -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:text="Agendar Cita"
-            android:backgroundTint="#10B981"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:layout_marginTop="6dp" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerDetalles"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="46dp"
+                android:layout_marginEnd="8dp"
+                android:text="Ver Detalles"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#2563EB"
+                app:backgroundTint="#EFF6FF"
+                app:strokeColor="#BFDBFE"
+                app:strokeWidth="1dp"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAgendarCitaItem"
+                android:layout_width="0dp"
+                android:layout_weight="1.15"
+                android:layout_height="46dp"
+                android:text="Agendar Cita"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#10B981"
+                app:cornerRadius="12dp"
+                app:elevation="0dp" />
+        </LinearLayout>
 
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

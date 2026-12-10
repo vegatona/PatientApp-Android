@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8F9FA">
+    android:background="#F8FAFC">
 
     <!-- Barra superior -->
     <LinearLayout
@@ -21,7 +22,8 @@
             android:layout_height="48dp"
             android:src="?attr/homeAsUpIndicator"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Regresar" />
+            android:contentDescription="Regresar"
+            app:tint="#0F172A" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -29,73 +31,151 @@
             android:text="Verificar Correo"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#111111"
+            android:textColor="#0F172A"
             android:layout_marginStart="8dp" />
     </LinearLayout>
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Ingresa el código de verificación"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#111111"
-            android:layout_marginBottom="8dp" />
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="24dp">
 
-        <TextView
-            android:id="@+id/tvVerifySubtitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Enviamos un código a tu correo electrónico."
-            android:textSize="14sp"
-            android:textColor="#6B7280"
-            android:layout_marginBottom="24dp" />
+            <!-- Etiqueta superior -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VERIFICACIÓN EN 2 PASOS"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.14"
+                android:textColor="#2563EB"
+                android:background="#EFF6FF"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="14dp" />
 
-        <EditText
-            android:id="@+id/etCodigoVerificacion"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:hint="Código de verificación"
-            android:inputType="number"
-            android:gravity="center"
-            android:textSize="20sp"
-            android:letterSpacing="0.2"
-            android:background="#FFFFFF"
-            android:padding="12dp"
-            android:layout_marginBottom="20dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ingresa tu código de 6 dígitos"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A"
+                android:gravity="center"
+                android:layout_marginBottom="8dp" />
 
-        <ProgressBar
-            android:id="@+id/pbVerify"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:visibility="gone"
-            android:layout_marginBottom="16dp" />
+            <TextView
+                android:id="@+id/tvVerifySubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enviamos un código de 6 dígitos a tu correo electrónico."
+                android:textSize="14sp"
+                android:textColor="#64748B"
+                android:gravity="center"
+                android:layout_marginBottom="24dp" />
 
-        <Button
-            android:id="@+id/btnConfirmarCodigo"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="Confirmar y Registrarme"
-            android:backgroundTint="#10B981"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            <!-- Tarjeta principal -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
-        <Button
-            android:id="@+id/btnReenviarCodigo"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="Reenviar código"
-            android:backgroundTint="#EFF6FF"
-            android:textColor="#2563EB"
-            android:textStyle="bold" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="22dp">
 
-    </LinearLayout>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Código de verificación"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#334155"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        app:boxBackgroundColor="#F8FAFC"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        app:boxStrokeColor="#2563EB"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etCodigoVerificacion"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:hint="000000"
+                            android:inputType="number"
+                            android:maxLength="6"
+                            android:gravity="center"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.35"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#CBD5E1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbVerify"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="gone"
+                        android:layout_marginBottom="16dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnConfirmarCodigo"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:text="Confirmar y Registrarme"
+                        android:textAllCaps="false"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="#10B981"
+                        app:cornerRadius="12dp"
+                        app:elevation="0dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReenviarCodigo"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Reenviar código"
+                        android:textAllCaps="false"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#2563EB"
+                        app:backgroundTint="#EFF6FF"
+                        app:strokeColor="#BFDBFE"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="12dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

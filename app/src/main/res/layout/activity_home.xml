@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8F9FA">
+    android:background="#F8FAFC">
 
     <FrameLayout
         android:id="@+id/fragmentContainer"
@@ -12,11 +12,22 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
+    <!-- Línea divisoria sutil -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFFFFF"
+        app:elevation="0dp"
+        app:labelVisibilityMode="labeled"
+        app:itemIconTint="@color/bottom_nav_colors"
+        app:itemTextColor="@color/bottom_nav_colors"
+        app:itemRippleColor="#EFF6FF"
         app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>

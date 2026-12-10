@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8F9FA">
+    android:background="#F8FAFC">
 
     <!-- Barra superior con flecha de regresar y nombre de la clínica -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="60dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:background="#FFFFFF"
-        android:elevation="2dp"
         android:paddingHorizontal="8dp">
 
         <ImageButton
@@ -21,7 +21,8 @@
             android:layout_height="48dp"
             android:src="?attr/homeAsUpIndicator"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Regresar" />
+            android:contentDescription="Regresar"
+            app:tint="#0F172A" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -34,23 +35,33 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Solicitar Cita"
-                android:textSize="17sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#111111" />
+                android:textColor="#0F172A" />
 
             <TextView
                 android:id="@+id/tvScheduleClinicName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="13sp"
-                android:textColor="#2563EB" />
+                android:textStyle="bold"
+                android:textColor="#2563EB"
+                android:maxLines="1"
+                android:ellipsize="end" />
         </LinearLayout>
     </LinearLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
+    <!-- Contenido desplazable -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -58,141 +69,286 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Aviso de asignación automática de médico -->
-            <TextView
+            <!-- Aviso de asignación automática y anticipación -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ℹ️ La clínica asignará automáticamente al médico disponible para tu horario. Las citas se agendan con al menos 2 semanas de anticipación."
-                android:textSize="13sp"
-                android:textColor="#1E40AF"
-                android:background="#DBEAFE"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#EFF6FF"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFDBFE"
+                app:strokeWidth="1dp">
 
-            <!-- Fecha con Calendario -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Fecha de la cita"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="6dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ℹ️ La clínica asignará automáticamente al médico disponible para tu horario. Las citas se agendan con al menos 14 días de anticipación (cerrado miércoles y domingos)."
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="#1E40AF"
+                    android:padding="14dp" />
+            </com.google.android.material.card.MaterialCardView>
 
-            <EditText
-                android:id="@+id/etFechaCita"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Toca para elegir fecha en el calendario"
-                android:focusable="false"
-                android:clickable="true"
-                android:drawableEnd="@android:drawable/ic_menu_my_calendar"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Hora con AM / PM y horarios específicos -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hora de la cita"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="6dp" />
-
-            <LinearLayout
+            <!-- Tarjeta 1: Fecha y Horario -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
-                <Button
-                    android:id="@+id/btnAm"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:text="AM"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="6dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-                <Button
-                    android:id="@+id/btnPm"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:text="PM"
-                    android:textStyle="bold"
-                    android:layout_marginStart="6dp" />
-            </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fecha y Horario"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#0F172A"
+                        android:layout_marginBottom="14dp" />
 
-            <Spinner
-                android:id="@+id/spHorarios"
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fecha de la cita"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#334155"
+                        android:layout_marginBottom="6dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:boxBackgroundColor="#F8FAFC"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:boxStrokeColor="#2563EB"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etFechaCita"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Toca para elegir fecha en el calendario"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:drawableEnd="@android:drawable/ic_menu_my_calendar"
+                            android:drawableTint="#2563EB"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#94A3B8"
+                            android:textSize="14sp"
+                            android:paddingVertical="14dp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hora de la cita"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#334155"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Selector AM / PM -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAm"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_weight="1"
+                            android:text="AM"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:layout_marginEnd="6dp"
+                            app:cornerRadius="10dp"
+                            app:elevation="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPm"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_weight="1"
+                            android:text="PM"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:layout_marginStart="6dp"
+                            app:cornerRadius="10dp"
+                            app:elevation="0dp" />
+                    </LinearLayout>
+
+                    <!-- Spinner de horarios -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        app:cardBackgroundColor="#F8FAFC"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#CBD5E1"
+                        app:strokeWidth="1dp">
+
+                        <Spinner
+                            android:id="@+id/spHorarios"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:paddingHorizontal="10dp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tarjeta 2: Detalles de la consulta -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="#FFFFFF"
-                android:paddingHorizontal="8dp"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Motivo de Consulta -->
-            <TextView
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Motivo de consulta"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="6dp" />
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
-            <EditText
-                android:id="@+id/etMotivoConsulta"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Ej. Dolor de muela, revisión general..."
-                android:inputType="textCapSentences"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-            <!-- Notas del Paciente -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Notas adicionales (opcional)"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="#111111"
-                android:layout_marginBottom="6dp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Detalles de la Consulta"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#0F172A"
+                        android:layout_marginBottom="14dp" />
 
-            <EditText
-                android:id="@+id/etNotasPaciente"
-                android:layout_width="match_parent"
-                android:layout_height="96dp"
-                android:hint="Ej. Alergias, síntomas adicionales..."
-                android:inputType="textMultiLine|textCapSentences"
-                android:gravity="top|start"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="20dp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Motivo de consulta"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#334155"
+                        android:layout_marginBottom="6dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        app:boxBackgroundColor="#F8FAFC"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:boxStrokeColor="#2563EB"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etMotivoConsulta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Ej. Dolor de muela, revisión general..."
+                            android:inputType="textCapSentences"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#94A3B8"
+                            android:textSize="14sp"
+                            android:paddingVertical="14dp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Notas adicionales (opcional)"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#334155"
+                        android:layout_marginBottom="6dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:boxBackgroundColor="#F8FAFC"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:boxStrokeColor="#2563EB"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNotasPaciente"
+                            android:layout_width="match_parent"
+                            android:layout_height="104dp"
+                            android:hint="Ej. Alergias, síntomas adicionales..."
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:gravity="top|start"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#94A3B8"
+                            android:textSize="14sp"
+                            android:padding="14dp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <ProgressBar
                 android:id="@+id/pbSolicitarCita"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:indeterminateTint="#2563EB"
                 android:visibility="gone"
-                android:layout_marginBottom="12dp" />
-
-            <!-- Botón Confirmar -->
-            <Button
-                android:id="@+id/btnConfirmarCita"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="Confirmar Cita"
-                android:backgroundTint="#10B981"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold" />
+                android:layout_marginBottom="8dp" />
 
         </LinearLayout>
     </ScrollView>
+
+    <!-- Barra inferior fija con botón Confirmar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirmarCita"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="Confirmar Cita"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            app:backgroundTint="#10B981"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+    </LinearLayout>
+
 </LinearLayout>

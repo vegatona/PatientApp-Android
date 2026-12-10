@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8F9FA">
+    android:background="#F8FAFC">
 
     <!-- 1. CABECERA FIJA ARRIBA (Mi Perfil + Editar / X) -->
     <LinearLayout
@@ -13,18 +13,37 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:background="#FFFFFF"
-        android:elevation="4dp"
         android:paddingHorizontal="20dp"
-        android:paddingVertical="12dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="14dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:text="Mi Perfil"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="#111111" />
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CUENTA DEL PACIENTE"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.14"
+                android:textColor="#2563EB"
+                android:background="#EFF6FF"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mi Perfil"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A" />
+        </LinearLayout>
 
         <!-- Ícono Editar (visible en modo estático) -->
         <ImageButton
@@ -48,6 +67,11 @@
             app:tint="#DC2626" />
     </LinearLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
     <!-- 2. CONTENIDO DESLIZABLE + PANTALLA DE CARGA -->
     <FrameLayout
         android:layout_width="match_parent"
@@ -64,14 +88,15 @@
 
             <ProgressBar
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:indeterminateTint="#2563EB" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Cargando perfil..."
                 android:textSize="14sp"
-                android:textColor="#6B7280"
+                android:textColor="#64748B"
                 android:layout_marginTop="12dp" />
         </LinearLayout>
 
@@ -80,6 +105,7 @@
             android:id="@+id/svProfileContent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:visibility="gone">
 
             <LinearLayout
@@ -89,28 +115,32 @@
                 android:padding="20dp">
 
                 <!-- Tarjeta de cabecera del paciente con foto circular -->
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFFFFF">
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:padding="20dp">
+                        android:padding="22dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="84dp"
-                            android:layout_height="84dp"
-                            android:layout_marginBottom="6dp"
-                            app:cardCornerRadius="42dp"
-                            app:cardElevation="2dp"
-                            app:cardBackgroundColor="#DBEAFE">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="88dp"
+                            android:layout_height="88dp"
+                            android:layout_marginBottom="10dp"
+                            app:cardBackgroundColor="#EFF6FF"
+                            app:cardCornerRadius="44dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#BFDBFE"
+                            app:strokeWidth="2dp">
 
                             <ImageView
                                 android:id="@+id/ivProfAvatar"
@@ -119,7 +149,7 @@
                                 android:src="@android:drawable/ic_menu_myplaces"
                                 android:scaleType="centerCrop"
                                 android:contentDescription="Avatar del paciente" />
-                        </androidx.cardview.widget.CardView>
+                        </com.google.android.material.card.MaterialCardView>
 
                         <TextView
                             android:id="@+id/tvCambiarFoto"
@@ -129,6 +159,9 @@
                             android:textSize="12sp"
                             android:textColor="#2563EB"
                             android:textStyle="bold"
+                            android:background="#EFF6FF"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
                             android:visibility="gone"
                             android:layout_marginBottom="8dp" />
 
@@ -136,328 +169,511 @@
                             android:id="@+id/tvProfNombreCompleto"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:gravity="center"
                             android:textSize="20sp"
                             android:textStyle="bold"
-                            android:textColor="#111111" />
+                            android:textColor="#0F172A" />
 
                         <TextView
                             android:id="@+id/tvProfCorreo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:gravity="center"
                             android:textSize="14sp"
-                            android:textColor="#6B7280"
+                            android:textColor="#64748B"
                             android:layout_marginTop="2dp" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
-                <!-- Datos Personales -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Datos Personales"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#111111"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Nombre(s)"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfNombre"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#111111"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Apellidos"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfApellidos"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#111111"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="CURP"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfCurp"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#4B5563"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
-
-                <LinearLayout
+                <!-- Tarjeta 1: Datos Personales y Contacto -->
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="10dp">
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:layout_marginEnd="6dp">
+                        android:padding="18dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Sexo"
-                            android:textSize="12sp"
-                            android:textColor="#6B7280" />
-
-                        <EditText
-                            android:id="@+id/etProfSexo"
-                            android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            android:background="#E5E7EB"
-                            android:padding="12dp"
-                            android:textColor="#4B5563"
-                            android:enabled="false"
-                            android:layout_marginTop="4dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginStart="6dp">
+                            android:text="Datos Personales"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A"
+                            android:layout_marginBottom="14dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Fecha de Nacimiento"
+                            android:text="Nombre(s)"
                             android:textSize="12sp"
-                            android:textColor="#6B7280" />
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
 
-                        <EditText
-                            android:id="@+id/etProfFechaNac"
+                        <com.google.android.material.card.MaterialCardView
                             android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            android:background="#E5E7EB"
-                            android:padding="12dp"
-                            android:textColor="#4B5563"
-                            android:enabled="false"
-                            android:layout_marginTop="4dp" />
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfNombre"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="#F1F5F9"
+                                android:paddingHorizontal="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#0F172A"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Apellidos"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfApellidos"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="#F1F5F9"
+                                android:paddingHorizontal="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#0F172A"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="CURP"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfCurp"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="#F1F5F9"
+                                android:paddingHorizontal="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#64748B"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="12dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginEnd="6dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sexo"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#475569"
+                                    android:layout_marginBottom="4dp" />
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="0dp"
+                                    app:strokeColor="#CBD5E1"
+                                    app:strokeWidth="1dp">
+
+                                    <EditText
+                                        android:id="@+id/etProfSexo"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="48dp"
+                                        android:background="#F1F5F9"
+                                        android:paddingHorizontal="12dp"
+                                        android:textSize="14sp"
+                                        android:textColor="#64748B"
+                                        android:enabled="false" />
+                                </com.google.android.material.card.MaterialCardView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="6dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Fecha de Nacimiento"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#475569"
+                                    android:layout_marginBottom="4dp" />
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="0dp"
+                                    app:strokeColor="#CBD5E1"
+                                    app:strokeWidth="1dp">
+
+                                    <EditText
+                                        android:id="@+id/etProfFechaNac"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="48dp"
+                                        android:background="#F1F5F9"
+                                        android:paddingHorizontal="12dp"
+                                        android:textSize="14sp"
+                                        android:textColor="#64748B"
+                                        android:enabled="false" />
+                                </com.google.android.material.card.MaterialCardView>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Teléfono (10 dígitos)"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfTelefono"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:inputType="number"
+                                android:maxLength="10"
+                                android:background="#F1F5F9"
+                                android:paddingHorizontal="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#0F172A"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dirección"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfDireccion"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="#F1F5F9"
+                                android:paddingHorizontal="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#0F172A"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Contacto de Emergencia (10 dígitos)"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfEmergencia"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:inputType="number"
+                                android:maxLength="10"
+                                android:background="#F1F5F9"
+                                android:paddingHorizontal="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#0F172A"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
                     </LinearLayout>
-                </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
-                <!-- Contacto -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Teléfono (10 dígitos)"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfTelefono"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:inputType="number"
-                    android:maxLength="10"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#111111"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Dirección"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfDireccion"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#111111"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Contacto de Emergencia (10 dígitos)"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfEmergencia"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:inputType="number"
-                    android:maxLength="10"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#111111"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="16dp" />
-
-                <!-- Datos Médicos (Solo lectura) -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Datos Médicos"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#111111"
-                    android:layout_marginTop="6dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Solo tu médico puede modificar esta sección"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Alergias"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
-
-                <EditText
-                    android:id="@+id/etProfAlergias"
+                <!-- Tarjeta 2: Datos Médicos (Solo lectura) -->
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#4B5563"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Enfermedades en tu familia"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
 
-                <EditText
-                    android:id="@+id/etProfAntHeredo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#4B5563"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Datos Médicos"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Enfermedades o cirugías previas"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Solo tu médico puede modificar esta sección"
+                            android:textSize="12sp"
+                            android:textColor="#64748B"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="14dp" />
 
-                <EditText
-                    android:id="@+id/etProfAntPatologicos"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#4B5563"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Alergias"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Hábitos (fumar, ejercicio, etc.)"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
 
-                <EditText
-                    android:id="@+id/etProfAntNoPatologicos"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:background="#E5E7EB"
-                    android:padding="12dp"
-                    android:textColor="#4B5563"
-                    android:enabled="false"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="8dp" />
+                            <EditText
+                                android:id="@+id/etProfAlergias"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:background="#F1F5F9"
+                                android:padding="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#64748B"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Enfermedades en tu familia"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfAntHeredo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:background="#F1F5F9"
+                                android:padding="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#64748B"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Enfermedades o cirugías previas"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfAntPatologicos"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:background="#F1F5F9"
+                                android:padding="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#64748B"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Hábitos (fumar, ejercicio, etc.)"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#475569"
+                            android:layout_marginBottom="4dp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#CBD5E1"
+                            app:strokeWidth="1dp">
+
+                            <EditText
+                                android:id="@+id/etProfAntNoPatologicos"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:background="#F1F5F9"
+                                android:padding="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#64748B"
+                                android:enabled="false" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
         </ScrollView>
     </FrameLayout>
 
     <!-- 3. BARRA FIJA ABAJO (Guardar Datos / Cerrar Sesión) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="#FFFFFF"
-        android:elevation="8dp"
         android:paddingHorizontal="20dp"
         android:paddingVertical="12dp">
 
         <!-- Botón Guardar Datos (solo visible en modo edición) -->
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGuardarPerfil"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="52dp"
             android:text="Guardar Datos"
-            android:backgroundTint="#10B981"
-            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:textSize="15sp"
             android:textStyle="bold"
-            android:visibility="gone" />
+            android:textColor="#FFFFFF"
+            android:visibility="gone"
+            app:backgroundTint="#10B981"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
 
         <!-- Botón Cerrar Sesión (visible en modo estático) -->
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCerrarSesion"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="50dp"
             android:text="Cerrar Sesión"
-            android:backgroundTint="#FEE2E2"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
             android:textColor="#DC2626"
-            android:textStyle="bold" />
+            app:backgroundTint="#FEF2F2"
+            app:strokeColor="#FECACA"
+            app:strokeWidth="1dp"
+            app:cornerRadius="12dp" />
     </LinearLayout>
 
 </LinearLayout>
